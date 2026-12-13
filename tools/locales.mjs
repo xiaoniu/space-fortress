@@ -1,0 +1,66 @@
+import {chromium} from 'playwright-core'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+try{
+ const errors=[]
+ for(const mobile of [false,true]){
+  const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:720},hasTouch:mobile})
+  p.on('pageerror',e=>errors.push(e.message))
+  p.setDefaultTimeout(8000)
+  const click=s=>mobile?p.tap(s):p.click(s)
+  const change=()=>click('#language')
+  const shot=async name=>{
+   await p.waitForTimeout(180)
+   assert.doesNotMatch((await p.innerText('body')).replace('中文',''),/\p{Script=Han}/u)
+   assert(await p.locator('#language').evaluate(el=>el.scrollWidth<=el.clientWidth&&el.scrollHeight<=el.clientHeight),name)
+   await p.screenshot({path:'previews/'+name+'-en.jpg',quality:93})
+  }
+  await p.goto(pathToFileURL('太空堡垒.html').href)
+  await p.waitForSelector('#home')
+  assert.equal(await p.textContent('h1'),'太空堡垒')
+  await change()
+  await p.reload()
+  await p.waitForSelector('#home')
+  assert.equal(await p.getAttribute('html','lang'),'en')
+  assert.equal(await p.textContent('h1'),'ORBITAL\nBASTION')
+  await shot(mobile?'phone':'title')
+  await click('#manual')
+  for(const [i,name] of ['Razorclaw','Violet Wasp','Acid Spitter','Ironhide','Thorn Queen'].entries()){
+   await click('#list button:nth-child('+(i+1)+')')
+   assert.equal(await p.textContent('#unitName'),name)
+  }
+  await shot(mobile?'portrait-guide':'guide')
+  await click('#concept')
+  await change()
+  assert.equal(await p.textContent('#unitName'),'棘冠虫后')
+  assert(await p.isVisible('#art'))
+  await click('#art')
+  await click('.return')
+  await change()
+  await click('#start')
+  await shot(mobile?'portrait-battle':'level')
+  assert.match(await p.textContent('#help'),mobile?/drag/:/mouse/)
+  await p.keyboard.press('2')
+  await change()
+  assert.equal(await p.textContent('#waveName'),'前沿接触')
+  assert.equal(await p.textContent('.slot.active span'),'星爆榴弹炮')
+  await click('#pause')
+  const hp=await p.textContent('#hp')
+  await change()
+  assert.equal(await p.textContent('#status'),'Paused')
+  assert.equal(await p.textContent('#hp'),hp)
+  if(!mobile)await shot('pause')
+  await click('#again')
+  assert.equal(await p.textContent('.slot.active span'),'Starburst Launcher')
+  await click('#pause')
+  await click('#exit')
+  await change()
+  await p.reload()
+  await p.waitForSelector('#home')
+  assert.equal(await p.getAttribute('html','lang'),'zh-CN')
+  await p.close()
+  console.log(mobile?'Touch':'Desktop','bilingual checks passed')
+ }
+ assert.deepEqual(errors,[])
+}finally{await browser.close()}

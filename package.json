@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.11",
+    "playwright-core": "^1.58.2",
+    "three": "^0.180.0"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "models": "node tools/sculpt.mjs",
+    "test": "node --test tools/aim.test.mjs tools/sim.test.mjs tools/motion.test.mjs"
+  }
+}

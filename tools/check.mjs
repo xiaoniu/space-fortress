@@ -1,0 +1,45 @@
+import {chromium} from 'playwright-core'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+try{
+const p=await browser.newPage({viewport:{width:1280,height:720}})
+p.on('pageerror',e=>console.log('error',e))
+p.on('console',m=>{if(m.type()!=='warning')console.log(m.type(),m.text().slice(0,1250))})
+await p.goto(pathToFileURL('太空堡垒.html').href)
+const snap=async name=>{await p.waitForTimeout(340);await p.screenshot({path:'previews/'+name+'.jpg',quality:91})}
+await snap('title')
+if(!await p.isVisible('#home'))throw new Error(await p.locator('#load').innerText())
+await p.click('#manual')
+for(let i=0;i<5;i++){
+ await p.locator('#list button').nth(i).click()
+ await snap('model'+i)
+}
+await p.click('.return')
+await p.click('#start')
+await p.waitForTimeout(4250)
+await snap('level')
+await p.keyboard.press('2')
+await p.waitForTimeout(600)
+await p.mouse.move(733,416)
+await p.mouse.down()
+await p.waitForTimeout(450)
+await p.mouse.up()
+await snap('area-hit')
+await p.keyboard.press('3')
+await p.keyboard.press('Escape')
+await snap('pause')
+await p.click('#read')
+await p.click('.return')
+await p.click('#again')
+assert(await p.isVisible('#hud'))
+await p.keyboard.press('Escape')
+await p.click('#exit')
+await p.setViewportSize({width:390,height:844})
+await snap('phone')
+await p.click('#manual')
+await snap('portrait-guide')
+await p.click('.return')
+await p.click('#start')
+await snap('portrait-battle')
+}finally{await browser.close()}

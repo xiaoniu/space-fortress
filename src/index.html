@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>太空堡垒 · 第一关 暮环前哨</title>
+<style>/*style*/</style></head>
+<body data-mode="home">
+<div id="world"><div id="sky"></div><canvas id="field"></canvas><canvas id="fx"></canvas></div>
+<div id="wash"></div>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="emblem" viewBox="0 0 64 44"><path fill="currentColor" d="M0 4h22l-4 6H6zm8 9h10l5 6H14zm8 9h8l4 7h-6zM64 4H42l4 6h12zm-8 9H46l-5 6h9zm-8 9h-8l-4 7h6zM32 0l12 14-12 24-12-24zm0 9-5 6 5 10 5-10z" fill-rule="evenodd"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6L3 4v14l9 2 9-2V4l-9 2v14M6 9l3 1m6 0 3-1M6 13l3 1m6 0 3-1"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path stroke-width="2.8" d="M4 4l7 8-7 8M13 4l7 8-7 8"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2l9 3v6q0 7-9 11-9-4-9-11V5zM8 12h8m-4-4v8"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M11 4l-8 8 8 8m-8-8h19"/></symbol>
+</defs></svg>
+<div id="system">
+<button id="language" type="button"><span lang="zh-CN">中文</span><i></i><span lang="en">EN</span></button>
+<button id="audio" aria-label="开关音效" title="音效 M"><svg><use href="#sound"/></svg></button>
+<button id="full" aria-label="全屏" title="全屏 F"><svg><use href="#expand"/></svg></button>
+<button id="pause" aria-label="暂停" title="暂停 Esc"><svg><use href="#pauseIcon"/></svg></button>
+</div>
+<div class="brand"><svg><use href="#emblem"/></svg><b data-text="brand"></b><span></span><small>ORBITAL DEFENSE</small></div>
+<main id="home" hidden>
+ <div class="kicker"><i></i> ORBITAL BASTION</div>
+ <h1 data-text="title"></h1>
+ <div class="mission"><b data-text="mission"></b><em></em><span data-text="outpost"></span></div>
+ <div class="actions">
+  <button id="start" class="primary"><span data-text="start"></span><svg><use href="#arrow"/></svg></button>
+  <button id="manual" class="secondary"><svg><use href="#book"/></svg><span data-text="manual"></span></button>
+ </div>
+</main>
+<div id="foot"><span>SECTOR &nbsp; 07</span><i></i> 36° 42′ N &nbsp;&nbsp; 108° 15′ E </div>
+<section id="hud" hidden>
+ <div class="vital"><svg><use href="#shield"/></svg><div><span data-text="armor"></span> <b id="hp">100</b><div class="bar"><div id="fill"></div></div></div></div>
+ <div class="phase"><strong id="wave"></strong><span id="waveName"></span></div>
+ <div id="score"></div>
+ <div id="notice"></div><div id="weapons"></div>
+ <div id="help"></div>
+</section>
+<section id="guide" hidden>
+ <button class="return secondary"><svg><use href="#back"/></svg><span data-text="back"></span></button>
+ <div id="inspect"></div>
+ <button id="concept" class="secondary" data-text="concept"></button>
+ <button id="art" hidden aria-label="关闭原画"><img src="bestiary.png" alt="五种虫族概念设计原画"><span><b data-text="close"></b>　×</span></button>
+ <div class="info">
+ <div class="kicker"><i></i> FIELD MANUAL</div>
+ <h2 id="unitName"></h2><p id="unitText"></p>
+ <div id="list"></div>
+ <div class="line" data-text="arsenal"></div>
+ <div id="arsenal"></div>
+ </div>
+ <span class="spin">↔　<span data-text="rotate"></span></span>
+</section>
+<section id="dialog" hidden>
+ <div class="plate">
+ <div class="kicker"><i></i> 01 &nbsp; / <span data-text="outpost"></span></div>
+ <h2 id="status"></h2><p id="stats"></p>
+ <button class="primary" id="again"></button>
+ <button class="secondary" id="read" data-text="manual"></button>
+ <button class="secondary" id="exit" data-text="exit"></button>
+ </div>
+</section>
+<div id="load"></div>
+<script>/*bundle*/</script>
+</body></html>
